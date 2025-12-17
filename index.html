@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <title>SuperFoods — Natural Power</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="page-transition-overlay"></div>
+
+    <nav class="nav">
+        <span class="brand">SuperFoods</span>
+        <ul class="nav-links">
+            <li><a href="#">Начало</a></li>
+            <li><a href="Products.html">Продукти</a></li>
+            <li><a href="Polzi.html">Ползи</a></li>
+            <li><a href="Contacs.html">Контакт</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Чистата енергия<br>на природата</h1>
+            <p>Суперхрани, подбрани за максимална сила и баланс.</p>
+            <a href="#" class="Hlqb">Разгледай продуктите</a>
+        </div>
+    </section>
+
+    <section class="products">
+        <h2>Нашите суперхрани</h2>
+
+        <div class="product-grid">
+            <article class="product-card">
+                <h3>Спирулина</h3>
+                <p>Висока концентрация на протеин и микроелементи.</p>
+                <span class="tag">Енергия</span>
+            </article>
+
+            <article class="product-card">
+                <h3>Чия</h3>
+                <p>Омега-3 и фибри за дълготрайна ситост.</p>
+                <span class="tag">Баланс</span>
+            </article>
+
+            <article class="product-card">
+                <h3>Мака</h3>
+                <p>Адаптоген за издръжливост и хормонален баланс.</p>
+                <span class="tag">Сила</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="benefit">
+            <h4>100% Натурално</h4>
+            <p>Без добавки и синтетика</p>
+        </div>
+        <div class="benefit">
+            <h4>Научно подкрепено</h4>
+            <p>Доказани хранителни свойства</p>
+        </div>
+        <div class="benefit">
+            <h4>Лесно усвояване</h4>
+            <p>Максимална бионаличност</p>
+        </div>
+    </section>
+
+    <footer>
+        © 2025 SuperFoods
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const overlay = document.querySelector('.page-transition-overlay');
+            if (!overlay) {
+                return;
+            }
+
+            const activateOverlay = function () {
+                overlay.classList.remove('ready');
+                overlay.classList.add('active');
+            };
+
+            const deactivateOverlay = function () {
+                overlay.classList.remove('active');
+                overlay.classList.add('ready');
+            };
+
+            requestAnimationFrame(deactivateOverlay);
+
+            window.addEventListener('pageshow', function (event) {
+                if (event.persisted) {
+                    deactivateOverlay();
+                }
+            });
+
+            document.querySelectorAll('a[href]').forEach(function (link) {
+                const href = link.getAttribute('href');
+                const target = link.getAttribute('target');
+                if (!href || href.startsWith('#') || target === '_blank') {
+                    return;
+                }
+
+                link.addEventListener('click', function (event) {
+                    const url = new URL(link.href, window.location.href);
+                    if (url.origin !== window.location.origin) {
+                        return;
+                    }
+
+                    if (url.pathname === window.location.pathname && url.search === window.location.search && !url.hash) {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    activateOverlay();
+                    setTimeout(function () {
+                        window.location.href = link.href;
+                    }, 650);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

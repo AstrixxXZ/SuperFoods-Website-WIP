@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title>SuperFoods — Natural Power</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-transition-overlay"></div>
+    <nav class="nav">
+        <span class="brand">SuperFoods</span>
+        <ul class="nav-links">
+            <li><a href="index.html">Начало</a></li>
+            <li><a href="Products.html">Продукти</a></li>
+            <li><a href="Polzi.html">Ползи</a></li>
+            <li><a href="Contacs.html">Контакт</a></li>
+        </ul>
+    </nav>
+
+    <main class="page products-page">
+        <header class="page-hero">
+            <h1>Натурални суперхрани</h1>
+            <p>Подбрани продукти за ежедневна енергия, силен имунитет и устойчив тонус.</p>
+        </header>
+
+        <section class="product-grid">
+            <article class="product-card">
+                <img class="product-image packshot" src="Images/GreenEng.png" alt="Прах от спирулина в дървена купу">
+                <h3>Спирулина</h3>
+                <p>Висока концентрация на протеин, витамини и микроелементи за активен начин на живот.</p>
+                <div class="product-actions">
+                    <span class="tag">86.90 лв</span>
+                    <button class="btn">Купи</button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img class="product-image packshot" src="Images/Kurkuma.webp" alt="Куркума на прах в дървена купа">
+                <h3>Куркума</h3>
+                <p>Подпомага възстановяването на мускулите и ставите при спортисти и други активно спортуващи хора.</p>
+                <div class="product-actions">
+                    <span class="tag">55.40 лв</span>
+                    <button class="btn">Купи</button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img class="product-image packshot" src="Images/MacaBc.png" alt="Корен мака и прахообразна добавка">
+                <h3>Мака</h3>
+                <p>Адаптоген за издръжливост, баланс на хормоните и възстановяване след натоварване.</p>
+                <div class="product-actions">
+                    <span class="tag">30.80 лв</span>
+                    <button class="btn">Купи</button>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <img class="product-image packshot" src="Images/Vodorasli.png" alt="Зелено смути с листни зеленчуци">
+                <h3>Водорасли</h3>
+                <p>Комбинация от зелени суперхрани за тонус, имунна защита и ясна концентрация.</p>
+                <div class="product-actions">
+                    <span class="tag">48.70 лв</span>
+                    <button class="btn">Купи</button>
+                </div>
+            </article>
+
+
+            <article class="product-card">
+                <img class="product-image packshot" src="Images/Kolastra.png" alt="Прахообразна коластра в стъклен буркан">
+                <h3>Коластра</h3>
+                <p>Концентрирани имуноглобулини и аминокиселини за бързо възстановяване и сила.</p>
+                <div class="product-actions">
+                    <span class="tag">120.00 лв</span>
+                    <button class="btn">Купи</button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        © 2025 SuperFoods. Всички права запазени.
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const overlay = document.querySelector('.page-transition-overlay');
+            if (!overlay) {
+                return;
+            }
+
+            const activateOverlay = function () {
+                overlay.classList.remove('ready');
+                overlay.classList.add('active');
+            };
+
+            const deactivateOverlay = function () {
+                overlay.classList.remove('active');
+                overlay.classList.add('ready');
+            };
+
+            requestAnimationFrame(deactivateOverlay);
+
+            window.addEventListener('pageshow', function (event) {
+                if (event.persisted) {
+                    deactivateOverlay();
+                }
+            });
+
+            document.querySelectorAll('a[href]').forEach(function (link) {
+                const href = link.getAttribute('href');
+                const target = link.getAttribute('target');
+                if (!href || href.startsWith('#') || target === '_blank') {
+                    return;
+                }
+
+                link.addEventListener('click', function (event) {
+                    const url = new URL(link.href, window.location.href);
+                    if (url.origin !== window.location.origin) {
+                        return;
+                    }
+
+                    if (url.pathname === window.location.pathname && url.search === window.location.search && !url.hash) {
+                        return;
+                    }
+
+                    event.preventDefault();
+                    activateOverlay();
+                    setTimeout(function () {
+                        window.location.href = link.href;
+                    },  1200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

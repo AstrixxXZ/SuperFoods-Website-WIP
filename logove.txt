@@ -1,0 +1,6 @@
+- Dobaveni sa snimki na vsichki hrani
+- Opravena e stranicata na Products
+- Dobaven e nov class Hlqb koito e napraven s animiran gradient da e diskoteka
+- Raboti Se po Kontakti 
+- Raboti se po Polzi
+12.17.2025
